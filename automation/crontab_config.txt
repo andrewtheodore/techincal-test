@@ -1,0 +1,40 @@
+# Crontab Configuration for Data Collection and Cleanup
+# To install: crontab -e and paste the following lines
+
+# ============================================
+# DATA COLLECTION CRON JOBS
+# Collect data 3 times daily at:
+# - 08:00 WIB (01:00 UTC)
+# - 12:00 WIB (05:00 UTC)
+# - 15:00 WIB (08:00 UTC)
+# ============================================
+
+# Collect data at 08:00 WIB
+0 8 * * * /path/to/automation/collect_data.sh >> /home/cron/cron_execution.log 2>&1
+
+# Collect data at 12:00 WIB
+0 12 * * * /path/to/automation/collect_data.sh >> /home/cron/cron_execution.log 2>&1
+
+# Collect data at 15:00 WIB
+0 15 * * * /path/to/automation/collect_data.sh >> /home/cron/cron_execution.log 2>&1
+
+# ============================================
+# CSV COLLECTION EVERY 3 HOURS
+# ============================================
+0 */3 * * * /path/to/automation/collect_data.sh >> /home/cron/cron_execution.log 2>&1
+
+# ============================================
+# DATA CLEANSING CRON JOB
+# Run daily at 01:00 to cleanup files older than 30 days
+# ============================================
+0 1 * * * /path/to/automation/cleanup_data.sh >> /home/cron/cleanup_execution.log 2>&1
+
+# ============================================
+# INSTALLATION INSTRUCTIONS
+# ============================================
+# 1. Open terminal and run: crontab -e
+# 2. Copy the cron job lines above (without comments)
+# 3. Replace /path/to/automation/ with actual script path
+# 4. Save and exit
+# 5. Verify with: crontab -l
+# 6. Make scripts executable: chmod +x collect_data.sh cleanup_data.sh
