@@ -128,8 +128,3 @@ AND year_of_experience IN (
     SELECT year_of_experience FROM employees WHERE year_of_experience <= 3
 );
 ```
-
----
-
-## Author
-Technical Test - Huawei
